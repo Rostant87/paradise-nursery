@@ -19,16 +19,23 @@ const CartItem = () => {
 
   const navigate = useNavigate();
 
-  const totalPlants = items.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
+  const calculateTotalPlants = () => {
+    return items.reduce(
+      (total, item) => total + item.quantity,
+      0
+    );
+  };
 
-  const totalCost = items.reduce(
-    (total, item) =>
-      total + item.cost * item.quantity,
-    0
-  );
+  const calculateTotalCost = () => {
+    return items.reduce(
+      (total, item) =>
+        total + item.cost * item.quantity,
+      0
+    );
+  };
+
+  const totalPlants = calculateTotalPlants();
+  const totalCost = calculateTotalCost();
 
   return (
     <>
@@ -117,11 +124,11 @@ const CartItem = () => {
 
                   <button
                     className="delete-btn"
-                    onClick={() =>
-                      dispatch(
-                        removeItem(item.id)
-                      )
-                    }
+                    onClick={() => {
+                      if (window.confirm("Are you sure you want to remove this item from your cart?")) {
+                        dispatch(removeItem(item.id));
+                      }
+                    }}
                   >
                     🗑 Delete
                   </button>
