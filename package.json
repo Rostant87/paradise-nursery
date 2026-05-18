@@ -1,0 +1,9 @@
+{
+  "homepage": "https://Rostant87.github.io/paradise-nursery",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
+  }
+}
